@@ -1,0 +1,19 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/media/97530",
+    "@type": "o:Media",
+    "o:id": 97530,
+    "o:owner": {"@id": "http://my-lando-app.lndo.site/api/users/3", "o:id": 3},
+    "o:resource_class": null,
+    "o:resource_template": null,
+    "o:thumbnail": null,
+    "o:ingester": "upload",
+    "o:renderer": "file",
+    "o:thumbnail_urls": {
+        "large": "http://my-lando-app.lndo.site/files/large/abc.jpg",
+        "medium": "http://my-lando-app.lndo.site/files/medium/abc.jpg"
+    },
+    "o:original_url": "http://my-lando-app.lndo.site/files/original/abc.jpg",
+    "o:item": {"@id": "http://my-lando-app.lndo.site/api/items/97520", "o:id": 97520},
+    "o:title": "Page 1"
+}

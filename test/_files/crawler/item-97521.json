@@ -1,0 +1,26 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/items/97521",
+    "@type": "o:Item",
+    "o:id": 97521,
+    "o:owner": {"@id": "http://my-lando-app.lndo.site/api/users/3", "o:id": 3},
+    "o:resource_class": null,
+    "o:resource_template": null,
+    "o:primary_media": null,
+    "o:media": [],
+    "o:item_set": [],
+    "o:site": [],
+    "dcterms:relation": [
+        {
+            "type": "resource:item",
+            "property_id": 3,
+            "property_label": "Relation",
+            "is_public": true,
+            "@id": "http://my-lando-app.lndo.site/api/items/97520",
+            "value_resource_id": 97520,
+            "value_resource_name": "items",
+            "url": null,
+            "display_title": "Villa rustica"
+        }
+    ]
+}

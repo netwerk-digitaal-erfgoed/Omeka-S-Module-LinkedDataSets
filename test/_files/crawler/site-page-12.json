@@ -1,0 +1,22 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/site_pages/12",
+    "@type": "o:SitePage",
+    "o:id": 12,
+    "o:slug": "home",
+    "o:site": {"@id": "http://my-lando-app.lndo.site/api/sites/4", "o:id": 4},
+    "o:block": [
+        {
+            "@type": "o:Block",
+            "o:layout": "itemShowcase",
+            "o:data": [],
+            "o:attachment": [
+                {
+                    "o:item": {"@id": "http://my-lando-app.lndo.site/api/items/97599", "o:id": 97599},
+                    "o:media": {"@id": "http://my-lando-app.lndo.site/api/media/97699", "o:id": 97699},
+                    "o:caption": "Featured"
+                }
+            ]
+        }
+    ]
+}

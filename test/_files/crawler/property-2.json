@@ -1,0 +1,11 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/properties/2",
+    "@type": "o:Property",
+    "o:id": 2,
+    "o:local_name": "license",
+    "o:label": "license",
+    "o:term": "schema:license",
+    "o:owner": null,
+    "o:vocabulary": {"@id": "http://my-lando-app.lndo.site/api/vocabularies/6", "o:id": 6}
+}
