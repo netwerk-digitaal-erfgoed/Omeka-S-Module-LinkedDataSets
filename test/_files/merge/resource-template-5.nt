@@ -1,0 +1,8 @@
+<http://my-lando-app.lndo.site/api/resource_templates/5> <http://omeka.org/s/vocabs/o#label> "Book"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://my-lando-app.lndo.site/api/resource_templates/5> <http://omeka.org/s/vocabs/o#resource_template_property> _:genid1 .
+<http://my-lando-app.lndo.site/api/resource_templates/5> <http://omeka.org/s/vocabs/o#resource_template_property> _:genid2 .
+_:genid1 <http://omeka.org/s/vocabs/o#property> <http://my-lando-app.lndo.site/api/properties/1> .
+_:genid1 <http://omeka.org/s/vocabs/o#alternate_label> "Book title"^^<http://www.w3.org/2001/XMLSchema#string> .
+_:genid1 <http://omeka.org/s/vocabs/o#is_required> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+_:genid2 <http://omeka.org/s/vocabs/o#property> <http://my-lando-app.lndo.site/api/properties/2> .
+_:genid2 <http://omeka.org/s/vocabs/o#alternate_label> "License"^^<http://www.w3.org/2001/XMLSchema#string> .
