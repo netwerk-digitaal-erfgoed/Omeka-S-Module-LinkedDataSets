@@ -59,3 +59,21 @@ If you want one of your datasets to have one (or more) distributions to be a RDF
 Each time a LDS Dataset Item with an `sdo:isBasedOn` with Item Sets (and linked LDS Distribution Item(s) with a RDF format) is stored, a datajump job will be started. This `LinkedDataSets\Application\Job\DataDumpJob` background job harvests the metadata of all items in the specified Item Sets and converts this to the format as defined in the distribution. Upon completion of the job, the URL of the datadump is put in the `sdo:contenUrl` field. The `sdo:dateModified` and `sdo:contentSize` are also created or updated. Finally, the datacatalog files are updated to reflect the change in distribution metadata.
 
 **Note**: it is not recommended to define multiple LDS Distributions in various RDF formats for one LDS Dataset. Just choose one, if a users need another format than provided this file can be converted easily with available RDF tooling.
+
+### 2.1 - What is included in a datadump
+
+A datadump contains the Item Sets selected in `sdo:isBasedOn`, all Items in those Item Sets, and the resources these depend on:
+
+| Included | How it is reached |
+|---|---|
+| Items, Item Sets and Media **explicitly linked in the metadata** | A property value of type "Omeka resource" (e.g. `sdo:license` pointing to a license Item, or `dcterms:relation` pointing to another book). These links are followed **transitively**: if Item A links to Item B and B links to Item C, both B and C are included. Link cycles are handled. |
+| Media of included Items | `o:media`, `o:primary_media` (and, from a Media, its parent Item via `o:item`) |
+| Item Sets an included Item belongs to | `o:item_set` — only the description of that Item Set, not its other Items |
+| Resource classes, resource templates, properties and vocabularies | `o:resource_class`, `o:resource_template`, the properties of a template, `o:vocabulary` |
+
+Not included (the references stay in the RDF, but the resources themselves are not harvested):
+
+- Sites, site pages and page blocks (`o:site`, `o:page`, `o:homepage`, `o:block`), and therefore also Items that are only featured on a site page.
+- Users (`o:owner`) and assets (`o:thumbnail`).
+- Values of type URI or literal, even if the URI points to this Omeka S installation.
+- Resources on other hosts.

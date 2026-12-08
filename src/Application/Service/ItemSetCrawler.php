@@ -26,12 +26,14 @@ final class ItemSetCrawler
     private $serverUrl;
     private $baseUrl;
     private SharedEventManagerInterface $sharedEventManager;
+    private LinkSelector $linkSelector;
 
     public function __construct(ContainerInterface $serviceLocator)
     {
         $this->serviceLocator = $serviceLocator;
         $this->baseUrl = $this->serviceLocator->get('LDS\UriHelper')->constructUri();
         $this->sharedEventManager = $this->serviceLocator->get('SharedEventManager');
+        $this->linkSelector = new LinkSelector($this->baseUrl);
     }
     public function crawl($itemSetId, $folder): void
     {
@@ -54,6 +56,9 @@ final class ItemSetCrawler
         while (!empty($urlToCrawl)) {
             $urlToCrawl = $this->getContentAndNextUri($urlToCrawl);
         }
+
+        // The item set itself belongs in the dump, even when it has no items.
+        $this->resourcesToProcess[] = $this->baseUrl . '/api/item_sets/' . $this->itemSetId;
 
         while (!empty($this->resourcesToProcess)) {
             $resource = array_shift($this->resourcesToProcess);
@@ -120,22 +125,31 @@ final class ItemSetCrawler
     {
         if (isset($omekaItem["@id"])) {
             $id = $omekaItem["@id"];
-            $this->resourcesProcessed[$id] = 1;
+            $this->registerResource($omekaItem);
 
             $jsonld_string = json_encode(
                 $omekaItem,
                 JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_NUMERIC_CHECK
             );
 
-            $linkedUris = $this->getRelatedUrisFromItem($omekaItem);
-
-            foreach ($linkedUris as $linkedUri) {
-                if (!isset($this->resourcesProcessed[$linkedUri])) {
-                    $this->resourcesToProcess[] = $linkedUri;
-                }
-            }
-
             $this->saveToDisk($id, $jsonld_string);
+        }
+    }
+
+    /**
+     * Marks the resource as processed and queues the linked resources that
+     * belong in the dump and have not been processed yet.
+     *
+     * @param array<mixed> $omekaItem decoded JSON-LD of one Omeka resource
+     */
+    private function registerResource(array $omekaItem): void
+    {
+        $this->resourcesProcessed[$omekaItem["@id"]] = 1;
+
+        foreach ($this->linkSelector->select($omekaItem) as $linkedUri) {
+            if (!isset($this->resourcesProcessed[$linkedUri])) {
+                $this->resourcesToProcess[] = $linkedUri;
+            }
         }
     }
 
@@ -174,25 +188,6 @@ final class ItemSetCrawler
         }
 
         return $response;
-    }
-
-    private function getRelatedUrisFromItem($omekaItem): array
-    {
-        $result = [];
-
-        foreach ($omekaItem as $key => $value) {
-            if ($key !== '@reverse') {
-                if ($key === '@id' && filter_var($value, FILTER_VALIDATE_URL) !== false) {
-                    if (strpos($value,$this->baseUrl) === 0) {
-                            $result[] = $value;
-                    }
-                } elseif (is_array($value)) {
-                    $result = array_merge($result, $this->getRelatedUrisFromItem($value));
-                }
-            }
-        }
-
-        return $result;
     }
 
     private function detachEventListeners()

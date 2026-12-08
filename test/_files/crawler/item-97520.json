@@ -1,0 +1,85 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/items/97520",
+    "@type": ["o:Item", "schema:Book"],
+    "o:id": 97520,
+    "o:is_public": true,
+    "o:owner": {"@id": "http://my-lando-app.lndo.site/api/users/3", "o:id": 3},
+    "o:resource_class": {"@id": "http://my-lando-app.lndo.site/api/resource_classes/312", "o:id": 312},
+    "o:resource_template": {"@id": "http://my-lando-app.lndo.site/api/resource_templates/8", "o:id": 8},
+    "o:thumbnail": {"@id": "http://my-lando-app.lndo.site/api/assets/5", "o:id": 5},
+    "o:title": "Villa rustica",
+    "thumbnail_display_urls": {
+        "large": "http://my-lando-app.lndo.site/files/large/abc.jpg"
+    },
+    "o:created": {"@value": "2024-01-01T10:00:00+00:00", "@type": "http://www.w3.org/2001/XMLSchema#dateTime"},
+    "o:primary_media": {"@id": "http://my-lando-app.lndo.site/api/media/97530", "o:id": 97530},
+    "o:media": [
+        {"@id": "http://my-lando-app.lndo.site/api/media/97530", "o:id": 97530},
+        {"@id": "http://my-lando-app.lndo.site/api/media/97531", "o:id": 97531}
+    ],
+    "o:item_set": [
+        {"@id": "http://my-lando-app.lndo.site/api/item_sets/97500", "o:id": 97500},
+        {"@id": "http://my-lando-app.lndo.site/api/item_sets/97501", "o:id": 97501}
+    ],
+    "o:site": [
+        {"@id": "http://my-lando-app.lndo.site/api/sites/4", "o:id": 4}
+    ],
+    "schema:name": [
+        {"type": "literal", "property_id": 1, "property_label": "name", "is_public": true, "@value": "Villa rustica"}
+    ],
+    "schema:license": [
+        {
+            "type": "resource:item",
+            "property_id": 2,
+            "property_label": "license",
+            "is_public": true,
+            "@id": "http://my-lando-app.lndo.site/api/items/97510",
+            "value_resource_id": 97510,
+            "value_resource_name": "items",
+            "url": null,
+            "display_title": "CC BY 4.0"
+        }
+    ],
+    "dcterms:relation": [
+        {
+            "type": "resource",
+            "property_id": 3,
+            "property_label": "Relation",
+            "is_public": true,
+            "@id": "http://my-lando-app.lndo.site/api/items/97521",
+            "value_resource_id": 97521,
+            "value_resource_name": "items",
+            "url": null,
+            "display_title": "Villa urbana"
+        },
+        {
+            "type": "resource:itemset",
+            "property_id": 3,
+            "property_label": "Relation",
+            "is_public": true,
+            "@id": "http://my-lando-app.lndo.site/api/item_sets/97502",
+            "value_resource_id": 97502,
+            "value_resource_name": "item_sets",
+            "url": null,
+            "display_title": "Excavations"
+        }
+    ],
+    "schema:url": [
+        {"type": "uri", "property_id": 4, "property_label": "url", "is_public": true, "@id": "http://my-lando-app.lndo.site/s/villas/page/about", "o:label": "About"},
+        {"type": "uri", "property_id": 4, "property_label": "url", "is_public": true, "@id": "https://example.org/villa", "o:label": "Elsewhere"}
+    ],
+    "schema:sameAs": [
+        {
+            "type": "resource:item",
+            "property_id": 5,
+            "property_label": "sameAs",
+            "is_public": true,
+            "@id": "https://other-omeka.example.org/api/items/1",
+            "value_resource_id": 1,
+            "value_resource_name": "items",
+            "url": null,
+            "display_title": "Foreign item"
+        }
+    ]
+}

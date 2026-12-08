@@ -1,0 +1,29 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/resource_templates/8",
+    "@type": "o:ResourceTemplate",
+    "o:id": 8,
+    "o:label": "Book",
+    "o:owner": {"@id": "http://my-lando-app.lndo.site/api/users/3", "o:id": 3},
+    "o:resource_class": {"@id": "http://my-lando-app.lndo.site/api/resource_classes/312", "o:id": 312},
+    "o:title_property": {"@id": "http://my-lando-app.lndo.site/api/properties/1", "o:id": 1},
+    "o:description_property": null,
+    "o:resource_template_property": [
+        {
+            "o:property": {"@id": "http://my-lando-app.lndo.site/api/properties/1", "o:id": 1},
+            "o:alternate_label": "Title",
+            "o:alternate_comment": null,
+            "o:data_type": ["literal"],
+            "o:is_required": true,
+            "o:is_private": false
+        },
+        {
+            "o:property": {"@id": "http://my-lando-app.lndo.site/api/properties/2", "o:id": 2},
+            "o:alternate_label": "License",
+            "o:alternate_comment": null,
+            "o:data_type": ["resource:item"],
+            "o:is_required": false,
+            "o:is_private": false
+        }
+    ]
+}

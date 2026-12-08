@@ -20,4 +20,5 @@ The Linked Data Sets (LDS) module adds the following functionalities to Omeka S:
 - [Installing](doc/Installing.md) the module
 - The [conceptual model](doc/ConceptualModel.md) implemented in the  module
 - [Using the Linked Data Sets module](doc/Usage.md) to make a datacatalog and datadumps
+  - [What is included in a datadump](doc/Usage.md#21---what-is-included-in-a-datadump)
 - [Developing](doc/Development.md) the module

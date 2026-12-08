@@ -1,0 +1,16 @@
+{
+    "@context": "http://my-lando-app.lndo.site/api-context",
+    "@id": "http://my-lando-app.lndo.site/api/sites/4",
+    "@type": "o:Site",
+    "o:id": 4,
+    "o:slug": "villas",
+    "o:owner": {"@id": "http://my-lando-app.lndo.site/api/users/3", "o:id": 3},
+    "o:homepage": {"@id": "http://my-lando-app.lndo.site/api/site_pages/12", "o:id": 12},
+    "o:page": [
+        {"@id": "http://my-lando-app.lndo.site/api/site_pages/12", "o:id": 12},
+        {"@id": "http://my-lando-app.lndo.site/api/site_pages/13", "o:id": 13}
+    ],
+    "o:site_item_set": [
+        {"o:item_set": {"@id": "http://my-lando-app.lndo.site/api/item_sets/97590", "o:id": 97590}}
+    ]
+}
