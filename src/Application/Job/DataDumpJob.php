@@ -14,6 +14,7 @@ use Laminas\ServiceManager\ServiceLocatorInterface;
 use LinkedDataSets\Application\Dto\DistributionDto;
 use LinkedDataSets\Application\Service\DistributionService;
 use LinkedDataSets\Application\Service\ItemSetCrawler;
+use LinkedDataSets\Application\Service\TripleMerger;
 use LinkedDataSets\Application\Service\UpdateDistributionService;
 use LinkedDataSets\Infrastructure\Exception\DistributionNotDefinedException;
 use LinkedDataSets\Infrastructure\Exception\FormatNotSupportedException;
@@ -140,10 +141,8 @@ final class DataDumpJob extends AbstractJob
             $this->itemSetCrawler->crawl($itemSetId, $folder);
         }
 
-        $mergedFile = $this->mergeTriples($folder);
-
-        $graph = new \EasyRdf\Graph();
-        $graph->parseFile($mergedFile);
+        // One parse call per resource file keeps the blank nodes of different resources apart.
+        $graph = (new TripleMerger())->merge($folder);
 
         /** @var DistributionDto $distribution */
         foreach ($distributions as $distribution) {
@@ -188,30 +187,6 @@ final class DataDumpJob extends AbstractJob
         $segments = explode('/', $path);
         $id = end($segments);
         return (int) $id;
-    }
-
-    protected function mergeTriples(string $folder): string
-    {
-        $generatedTriples = glob($folder . "/*.nt");
-
-        // Name of the output file
-        $mergedFile = "$folder/merged_file.nt";
-        // Open the output file for writing
-        $handle = fopen($mergedFile, "w");
-
-        // Loop through the file array and append each file to the output file
-        foreach ($generatedTriples as $file) {
-            // Open the current file for reading
-            $handle2 = fopen($file, "r");
-            // Read the contents of the current file and append it to the output file
-            fwrite($handle, fread($handle2, filesize($file)));
-            // Close the current file
-            fclose($handle2);
-        }
-        // Close the output file
-        fclose($handle);
-
-        return $mergedFile;
     }
 
     private function conversionFormat($format): string

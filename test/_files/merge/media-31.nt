@@ -1,0 +1,3 @@
+<http://my-lando-app.lndo.site/api/media/31> <http://omeka.org/s/vocabs/o#title> "Page 31"^^<http://www.w3.org/2001/XMLSchema#string> .
+<http://my-lando-app.lndo.site/api/media/31> <http://omeka.org/s/vocabs/o#thumbnail_urls> _:genid1 .
+_:genid1 <http://omeka.org/s/vocabs/o#large> "http://my-lando-app.lndo.site/files/large/31.jpg"^^<http://www.w3.org/2001/XMLSchema#string> .
