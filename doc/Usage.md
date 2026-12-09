@@ -36,7 +36,7 @@ As outlined in the [conceptual model](ConceptualModel.md) a data catalog consist
 
 6. **Attach the dataset(s) to the datacatalog** by editing the LDS Datacatalog Item from step 2 and selecting the LDS Dataset Item(s) from step 3 as `sdo:dataset`, then save the Item.
 
-Each time a LDS DataCatalog, LDS Dataset or LDS Distribution item is added or edited, a datacatalog file is created which includes the dataset and distribution descriptions. The datacatalog file is made in four formats (Turtle, N-Triples, JSON-LD and RDF/XML) and is available online immediatly. The exact URL of these files can be found in the log of the `LinkedDataSets\Application\Job\RecreateDataCatalogsJob` job. The structure of the URL of these files is `https://{hostname}/{path of omeka}/files/datacatalogs/datacatalog-{datacatalog item ID}.{ttl|nt|jsonld|xml}`.
+Each time a LDS DataCatalog, LDS Dataset or LDS Distribution item is added or edited, a datacatalog file is created which includes the dataset and distribution descriptions. The datacatalog file is made in four formats (Turtle, N-Triples, JSON-LD and RDF/XML) and is available online immediately. The exact URL of these files can be found in the log of the `LinkedDataSets\Application\Job\RecreateDataCatalogsJob` job. The structure of the URL of these files is `https://{hostname}/{path of omeka}/files/datacatalogs/datacatalog-{datacatalog item ID}.{ttl|nt|jsonld|xml}`.
 
 You can register your data catalog with an online dataset register (like [https://datasetregister.netwerkdigitaalerfgoed.nl/](https://datasetregister.netwerkdigitaalerfgoed.nl/?lang=en)) by registering one of these URLs.
 
@@ -56,7 +56,7 @@ If you want one of your datasets to have one (or more) distributions to be a RDF
 
 2. **Edit the LDS Dataset Item** associated with the LDS Distribution Item from step 1 and select the Item Sets of which the metadata should be in the datadump in the `sdo:isBasedOn` field, then save the Item.
 
-Each time a LDS Dataset Item with an `sdo:isBasedOn` with Item Sets (and linked LDS Distribution Item(s) with a RDF format) is stored, a datajump job will be started. This `LinkedDataSets\Application\Job\DataDumpJob` background job harvests the metadata of all items in the specified Item Sets and converts this to the format as defined in the distribution. Upon completion of the job, the URL of the datadump is put in the `sdo:contenUrl` field. The `sdo:dateModified` and `sdo:contentSize` are also created or updated. Finally, the datacatalog files are updated to reflect the change in distribution metadata.
+Each time a LDS Dataset Item with an `sdo:isBasedOn` with Item Sets (and linked LDS Distribution Item(s) with a RDF format) is stored, a datajump job will be started. This `LinkedDataSets\Application\Job\DataDumpJob` background job harvests the metadata of all items in the specified Item Sets and converts this to the format as defined in the distribution. Upon completion of the job, the URL of the datadump is put in the `sdo:contentUrl` field. The `sdo:dateModified` and `sdo:contentSize` are also created or updated. Finally, the datacatalog files are updated to reflect the change in distribution metadata.
 
 **Note**: it is not recommended to define multiple LDS Distributions in various RDF formats for one LDS Dataset. Just choose one, if a users need another format than provided this file can be converted easily with available RDF tooling.
 
